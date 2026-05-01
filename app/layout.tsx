@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Black_Han_Sans } from "next/font/google";
+import { Geist, Noto_Serif_KR } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 
@@ -15,10 +15,10 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
-const blackHanSans = Black_Han_Sans({
-  variable: "--font-black-han",
+const notoSerifKR = Noto_Serif_KR({
+  variable: "--font-korean-serif",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${geistSans.variable} ${playfair.variable} ${blackHanSans.variable}`}>
+    <html lang="ko" className={`${geistSans.variable} ${playfair.variable} ${notoSerifKR.variable}`}>
       <body className="min-h-full antialiased">{children}</body>
     </html>
   );

@@ -29,7 +29,7 @@ export default function Hero() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl text-white leading-[1.15] mb-5" style={{ fontFamily: "var(--font-black-han)" }}>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl text-white leading-[1.15] mb-5" style={{ fontFamily: "var(--font-korean-serif)" }}>
             매주 화요일,
             <span className="block text-[#D4A96A]">갓 볶은 원두를</span>
             <span className="block">집 앞으로.</span>
