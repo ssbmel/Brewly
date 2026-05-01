@@ -1,3 +1,5 @@
+import FadeIn from "./FadeIn";
+
 const plans = [
   {
     name: "라이트",
@@ -59,98 +61,93 @@ export default function SubscriptionPlans() {
   return (
     <section id="plans" className="bg-[#F5EFE6] py-28">
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-block text-[#C8853A] text-xs font-semibold tracking-widest uppercase mb-4 border-b border-[#C8853A]/30 pb-1">
-            구독 플랜
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-[#2C1810] leading-tight">
-            나에게 맞는 플랜을
-            <span className="block text-[#C8853A]">선택하세요</span>
-          </h2>
-          <p className="text-[#8A6050] mt-4 max-w-lg mx-auto">
-            언제든지 플랜 변경 및 구독 취소가 가능합니다. 첫 달은 10% 할인 혜택을 드립니다.
-          </p>
+          <FadeIn>
+            <div className="inline-block text-[#C8853A] text-xs font-semibold tracking-widest uppercase mb-4 border-b border-[#C8853A]/30 pb-1">
+              구독 플랜
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-[#2C1810] leading-tight">
+              나에게 맞는 플랜을
+              <span className="block text-[#C8853A]">선택하세요</span>
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <p className="text-[#8A6050] mt-4 max-w-lg mx-auto">
+              언제든지 플랜 변경 및 구독 취소가 가능합니다. 첫 달은 10% 할인 혜택을 드립니다.
+            </p>
+          </FadeIn>
         </div>
 
-        {/* Plans */}
         <div className="grid md:grid-cols-3 gap-6 items-start">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`rounded-3xl overflow-hidden transition-all duration-300 ${
-                plan.highlight
-                  ? "bg-[#2C1810] shadow-2xl shadow-[#2C1810]/30 md:-mt-4 md:mb-4 ring-2 ring-[#C8853A]"
-                  : "bg-white border border-[#E8DFD0] hover:shadow-lg"
-              }`}
-            >
-              {/* Plan header */}
-              <div className={`p-8 pb-6 ${plan.highlight ? "border-b border-[#4A2C2A]" : "border-b border-[#E8DFD0]"}`}>
-                {plan.highlight && (
-                  <div className="inline-block bg-[#C8853A] text-white text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
-                    추천
+          {plans.map((plan, i) => (
+            <FadeIn key={plan.name} delay={i * 0.12}>
+              <div
+                className={`rounded-3xl overflow-hidden transition-all duration-300 ${
+                  plan.highlight
+                    ? "bg-[#2C1810] shadow-2xl shadow-[#2C1810]/30 md:-mt-4 md:mb-4 ring-2 ring-[#C8853A]"
+                    : "bg-white border border-[#E8DFD0] hover:shadow-lg"
+                }`}
+              >
+                <div className={`p-8 pb-6 ${plan.highlight ? "border-b border-[#4A2C2A]" : "border-b border-[#E8DFD0]"}`}>
+                  {plan.highlight && (
+                    <div className="inline-block bg-[#C8853A] text-white text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+                      추천
+                    </div>
+                  )}
+                  <p className="text-sm mb-1 text-[#8A6050]">{plan.tagline}</p>
+                  <h3 className={`font-display text-2xl font-bold mb-4 ${plan.highlight ? "text-[#F5EFE6]" : "text-[#2C1810]"}`}>
+                    {plan.name}
+                  </h3>
+                  <div className="flex items-end gap-1 mb-2">
+                    <span className="text-sm text-[#8A6050]">₩</span>
+                    <span className={`font-display text-4xl font-bold leading-none ${plan.highlight ? "text-[#F5EFE6]" : "text-[#2C1810]"}`}>
+                      {plan.price}
+                    </span>
+                    <span className="text-sm pb-1 text-[#8A6050]">/{plan.period}</span>
                   </div>
-                )}
-                <p className={`text-sm mb-1 ${plan.highlight ? "text-[#8A6050]" : "text-[#8A6050]"}`}>
-                  {plan.tagline}
-                </p>
-                <h3 className={`font-display text-2xl font-bold mb-4 ${plan.highlight ? "text-[#F5EFE6]" : "text-[#2C1810]"}`}>
-                  {plan.name}
-                </h3>
-
-                <div className="flex items-end gap-1 mb-2">
-                  <span className={`text-sm ${plan.highlight ? "text-[#8A6050]" : "text-[#8A6050]"}`}>₩</span>
-                  <span className={`font-display text-4xl font-bold leading-none ${plan.highlight ? "text-[#F5EFE6]" : "text-[#2C1810]"}`}>
-                    {plan.price}
-                  </span>
-                  <span className={`text-sm pb-1 ${plan.highlight ? "text-[#8A6050]" : "text-[#8A6050]"}`}>/{plan.period}</span>
+                  <div className={`inline-flex items-center gap-2 text-xs rounded-full px-3 py-1 ${plan.highlight ? "bg-[#4A2C2A] text-[#D4A96A]" : "bg-[#F5EFE6] text-[#6B3A2A]"}`}>
+                    <span>{plan.amount}</span>
+                    <span className="opacity-40">·</span>
+                    <span>{plan.frequency}</span>
+                  </div>
                 </div>
 
-                <div className={`inline-flex items-center gap-2 text-xs rounded-full px-3 py-1 ${plan.highlight ? "bg-[#4A2C2A] text-[#D4A96A]" : "bg-[#F5EFE6] text-[#6B3A2A]"}`}>
-                  <span>{plan.amount}</span>
-                  <span className="opacity-40">·</span>
-                  <span>{plan.frequency}</span>
+                <div className="p-8">
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3">
+                        <svg className="w-4 h-4 mt-0.5 shrink-0 text-[#C8853A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span className={`text-sm ${plan.highlight ? "text-[#B8967A]" : "text-[#6B3A2A]"}`}>
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#subscribe"
+                    className={`block text-center py-3.5 rounded-full font-semibold text-sm transition-all hover:scale-[1.02] ${
+                      plan.highlight
+                        ? "bg-[#C8853A] text-white hover:bg-[#D4A96A] shadow-lg shadow-[#C8853A]/30"
+                        : "border-2 border-[#2C1810] text-[#2C1810] hover:bg-[#2C1810] hover:text-white"
+                    }`}
+                  >
+                    {plan.cta}
+                  </a>
                 </div>
               </div>
-
-              {/* Features */}
-              <div className="p-8">
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <svg
-                        className={`w-4 h-4 mt-0.5 flex-shrink-0 ${plan.highlight ? "text-[#C8853A]" : "text-[#C8853A]"}`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span className={`text-sm ${plan.highlight ? "text-[#B8967A]" : "text-[#6B3A2A]"}`}>
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href="#subscribe"
-                  className={`block text-center py-3.5 rounded-full font-semibold text-sm transition-all hover:scale-[1.02] ${
-                    plan.highlight
-                      ? "bg-[#C8853A] text-white hover:bg-[#D4A96A] shadow-lg shadow-[#C8853A]/30"
-                      : "border-2 border-[#2C1810] text-[#2C1810] hover:bg-[#2C1810] hover:text-white"
-                  }`}
-                >
-                  {plan.cta}
-                </a>
-              </div>
-            </div>
+            </FadeIn>
           ))}
         </div>
 
-        <p className="text-center text-[#B8967A] text-sm mt-10">
-          모든 플랜은 첫 배송 무료 체험 후 정기 구독이 시작됩니다. 부담 없이 시작해보세요.
-        </p>
+        <FadeIn delay={0.3}>
+          <p className="text-center text-[#B8967A] text-sm mt-10">
+            모든 플랜은 첫 배송 무료 체험 후 정기 구독이 시작됩니다. 부담 없이 시작해보세요.
+          </p>
+        </FadeIn>
       </div>
     </section>
   );
