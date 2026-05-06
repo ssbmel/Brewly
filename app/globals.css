@@ -1,7 +1,23 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'GowunBatang';
+  src: url('/fonts/GowunBatang-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GowunBatang';
+  src: url('/fonts/GowunBatang-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: 'GowunBatang', serif;
 }
 
 html {
@@ -16,7 +32,7 @@ body {
   scroll-behavior: smooth;
   background-color: #FDFAF5;
   color: #2C1810;
-  font-family: var(--font-geist-sans), -apple-system, sans-serif;
+  font-family: 'GowunBatang', serif;
 }
 
 section {
@@ -25,7 +41,7 @@ section {
 }
 
 .font-display {
-  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-family: 'GowunBatang', serif;
 }
 
 .text-balance {
